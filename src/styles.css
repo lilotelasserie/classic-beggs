@@ -12,7 +12,9 @@ main, header.site a { max-width: 66rem; margin: auto; padding: 0 1.25rem; }
 main { padding-block: 2rem 4rem; }
 @media (min-width: 48rem) { :root { --header: 4.75rem; } }
 /* Phones may otherwise enlarge text on some pages and not others. */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 1rem); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; scroll-padding-top: calc(var(--header) + 1rem); }
+/* Older browsers can't reserve the scrollbar's space, so they always show it. */
+@supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
 header.site { position: sticky; z-index: 1; top: 0; height: var(--header); background: var(--bg); border-bottom: 1px solid #dcdad5; }
 header.site a { display: grid; place-items: center; height: 100%; font-family: 'Grenze Gotisch', var(--serif); font-size: 1.6rem; line-height: 1; padding-bottom: 0.095em; color: var(--ink); text-decoration: none; }
 @media (min-width: 48rem) { header.site a { font-size: 2.48rem; } }
@@ -45,18 +47,21 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .index h2 { margin: 0 0 .5rem; }
 .index ul { list-style: none; margin: 0; padding: 0; }
 .index a { display: inline-block; padding: .4rem 0; }
-.category { margin: 0; color: var(--soft); }
 .makes { margin: 0; font-style: italic; }
 .intro h1 { margin: .1em 0 .4em; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0 0 1.25rem; }
 .facts dd { margin: 0; font-weight: 600; }
-.actions { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.summary { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: baseline; }
+.summary > * { grid-column: 1 / -1; }
+.summary h1 { grid-column: 1; }
+.summary #print { grid-column: 2; justify-self: start; }
 .steps-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.45rem 0; }
 .steps-head h2 { margin: 0; }
 button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem; padding: calc(.4rem + var(--cap-shift)) 1.1rem .4rem; color: #fff; background: var(--green); border: 1px solid var(--green); cursor: pointer; }
 #cook { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem 0; margin-block: -.4rem; font-size: 1.1875rem; color: var(--ink); background: none; border-color: transparent; }
-#print { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem 0; color: var(--green); background: none; border-color: transparent; font-weight: 400; }
+#print { display: inline-flex; align-items: baseline; gap: .5rem; padding: .4rem 0; color: var(--green); background: none; border-color: transparent; font-weight: 400; }
 #print span { padding-top: var(--cap-shift); text-decoration: underline 1px; text-underline-offset: .2em; }
+#print svg { align-self: center; }
 #print:hover span { text-decoration-thickness: 2px; }
 #cook .label { padding-top: var(--cap-shift); }
 .track { position: relative; width: 3.1rem; height: 1.75rem; border: 1.5px solid var(--ink); border-radius: 1rem; background: var(--bg); transition: background .15s; }
@@ -76,9 +81,11 @@ figure { margin: 0; }
   /* Photos run edge to edge, cancelling the page's side padding. */
   .intro figure { order: -1; margin-inline: -1.25rem; }
   figcaption { padding-inline: 1.25rem; }
-  .actions { flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
-  .makes { order: -1; }
-  #print { flex: none; margin-left: auto; }
+  /* Print drops below the name, sharing a row with the quantity. */
+  .summary { grid-template-columns: 1fr auto; }
+  .summary h1 { grid-column: 1 / -1; }
+  .summary .makes { grid-area: 4 / 1; }
+  .summary #print { grid-area: 4 / 2; }
   .columns { margin-top: 3rem; }
   .columns section + section { margin-top: 4rem; }
 }

@@ -23,15 +23,12 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
   <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg><span>All recipes</span></a>
   <article>
     <div class:list={['intro', { 'with-photo': photo }]}>
-      <div>
-        {data.category && <p class="category">{data.category}</p>}
+      <div class="summary">
         <h1>{data.title}</h1>
+        <button type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z" /></svg><span>Print</span></button>
         {data.description && <p class="lead">{data.description}</p>}
         {facts.length > 0 && <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-        <div class="actions">
-          <button type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z" /></svg><span>Print</span></button>
-          {makes && <p class="makes">Makes {makes}</p>}
-        </div>
+        {makes && <p class="makes">Makes {makes}</p>}
       </div>
       {photo && (
         <figure>
