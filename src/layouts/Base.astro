@@ -22,9 +22,7 @@ const { title, description, home } = Astro.props
     <header class="site">
       <a href="/">{SITE_NAME}</a>
     </header>
-    <div class="page">
-      {home && <Image class="backdrop" src={drawing} alt="" widths={[900, 1400, 2000]} sizes="max(100vw, 146vh)" loading="eager" />}
-      <main><slot /></main>
-    </div>
+    {home && <Image class="hero" src={drawing} alt="Colored pencil drawing of the Beggs family in green hats, with the title The O'Mc Beggs" widths={[800, 1400, 1952]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    <main><slot /></main>
   </body>
 </html>

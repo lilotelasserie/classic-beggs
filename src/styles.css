@@ -18,9 +18,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter:
 header.site { position: sticky; z-index: 1; top: 0; height: var(--header); background: var(--bg); border-bottom: 1px solid #dcdad5; }
 header.site a { display: grid; place-items: center; height: 100%; font-family: 'Grenze Gotisch', var(--serif); font-size: 1.6rem; line-height: 1; padding-bottom: 0.095em; color: var(--ink); text-decoration: none; }
 @media (min-width: 48rem) { header.site a { font-size: 2.48rem; } }
-/* The family drawing starts under the header, fades from halfway down the screen and is gone by the bottom. */
-.page { position: relative; isolation: isolate; }
-.backdrop { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); object-fit: cover; object-position: 50% 0; opacity: .3; mask-image: linear-gradient(#000 calc(50vh - var(--header)), transparent); }
+/* Phones show the whole family drawing. Wider screens crop it below the faces, keeping the lettering. */
+.hero { display: block; width: 100%; height: auto; }
+@media (min-width: 48rem) { .hero { aspect-ratio: 2.15; max-height: max(78vh, 40rem); object-fit: cover; object-position: 50% 6%; } }
+/* Keeps the search box from jumping when a search leaves only a few recipes. */
+.hero + main { min-height: 100vh; }
 h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(2.6rem, 4.5vw, 3.25rem); font-weight: 400; letter-spacing: -.015em; }
 h2 { font-size: 1.75rem; font-weight: 400; font-style: italic; }
@@ -100,7 +102,7 @@ figcaption { margin-top: .4rem; font-size: .95rem; }
 .cooking .uses li { margin: .15rem 0; }
 
 @media print {
-  header.site, .backdrop, .back, button, figure, .uses, #awake { display: none !important; }
+  header.site, .hero, .back, button, figure, .uses, #awake { display: none !important; }
   body { font-size: 11pt; color: #000; background: #fff; }
   main { padding: 0; }
   .columns { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
