@@ -29,10 +29,9 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
         {data.description && <p class="lead">{data.description}</p>}
         {facts.length > 0 && <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         <div class="actions">
-          <button type="button" id="cook" role="switch" aria-checked="false"><span class="track"></span><span class="label">Cook mode</span></button>
           <button type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z" /></svg><span>Print</span></button>
+          {makes && <p class="makes">Makes {makes}</p>}
         </div>
-        {makes && <p class="makes">Makes {makes}</p>}
       </div>
       {photo && (
         <figure>
@@ -50,7 +49,10 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
       )}
       {steps.length > 0 && (
         <section class="steps">
-          <h2>Directions</h2>
+          <div class="steps-head">
+            <h2>Directions</h2>
+            <button type="button" id="cook" role="switch" aria-checked="false"><span class="track"></span><span class="label">Cook mode</span></button>
+          </div>
           <p id="awake" role="status"></p>
           {steps.map((s, a) => (
             <>
@@ -86,7 +88,7 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
 
   document.querySelector('#print')!.addEventListener('click', () => window.print())
 
-  const button = document.querySelector<HTMLButtonElement>('#cook')!
+  const button = document.querySelector<HTMLButtonElement>('#cook')
   const status = document.querySelector('#awake')
   let lock: WakeLockSentinel | null = null
   let cooking = false
@@ -102,16 +104,12 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
       if (cooking && status) status.textContent = "This browser can't keep the screen on, so it may dim."
     }
   }
-  button.addEventListener('click', () => {
+  button?.addEventListener('click', () => {
     cooking = !cooking
     document.body.classList.toggle('cooking', cooking)
     button.setAttribute('aria-checked', String(cooking))
     if (status) status.textContent = ''
-    if (cooking) {
-      keepAwake()
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-      document.querySelector('.steps')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
-    }
+    if (cooking) keepAwake()
     else { lock?.release(); lock = null }
   })
   // Browsers drop the lock when you switch apps, so ask again on return.
