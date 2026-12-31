@@ -5,19 +5,19 @@ photo: /src/assets/recipes/magic-peanut-butter-middle-cookies.jpg
 photoCredit: Mary Anne Beggs
 servings: 30 cookies
 ingredients: |-
-  1 1⁄2 cups flour
-  1⁄2 cup unsweetened cocoa
-  1⁄2 tsp baking soda
-  1⁄2 cup sugar
-  1⁄2 cup brown sugar, packed
-  1⁄2 cup butter
-  1⁄4 cup peanut butter
+  1 1/2 cups flour
+  1/2 cup unsweetened cocoa
+  1/2 tsp baking soda
+  1/2 cup sugar
+  1/2 cup brown sugar, packed
+  1/2 cup butter
+  1/4 cup peanut butter
   2 Tbsp milk
   1 tsp vanilla
   1 egg
   Filling:
-  3⁄4 cup peanut butter
-  3⁄4 cup powdered sugar
+  3/4 cup peanut butter
+  3/4 cup powdered sugar
 steps: >-
   In a small bowl, combine flour, cocoa, and baking soda.
 
