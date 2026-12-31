@@ -3,6 +3,7 @@ title: Chewy Chocolate Chip Cookies
 category: Cookies
 photo: /src/assets/recipes/chewy-chocolate-chip-cookies.jpg
 photoCredit: Liz Beggs
+servings: 2 dozen cookies
 ingredients: |-
   2 sticks butter
   2 1/4 cups bread flour
