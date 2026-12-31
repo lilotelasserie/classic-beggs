@@ -8,10 +8,9 @@ const groups = names.map((name) => ({ name, items: recipes.filter((r) => (r.data
 <Base description="Our family's recipes" home>
   <h1 class="visually-hidden">Family recipes</h1>
   <div class="search">
-    <label for="q">Find a recipe or ingredient</label>
     <div class="field">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-      <input id="q" type="search" placeholder="Try rhubarb or yogurt" autocomplete="off" />
+      <input id="q" type="search" aria-label="Search recipes or ingredients" placeholder="Search recipes or ingredients" autocomplete="off" />
     </div>
   </div>
   <div class="filters" role="group" aria-label="Category">

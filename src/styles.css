@@ -1,5 +1,7 @@
 /* Shared layout */
-:root { color-scheme: light; --bg: #fff; --ink: #1d1d1b; --soft: #5f5d58; --tint: #f3f3f1; --header: 4.75rem;
+:root { color-scheme: light; --bg: #fff; --ink: #1d1d1b; --soft: #5f5d58; --tint: #f3f3f1; --header: 3.25rem;
+  /* From the shamrocks in the family drawing. */
+  --green: #36661e;
   /* Newsreader's capitals sit .109em above the middle of the line; this much extra top padding centres them. */
   --cap-shift: .218em; --serif: 'Newsreader Variable', Georgia, serif; }
 * { box-sizing: border-box; }
@@ -8,8 +10,11 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.1875rem/1.6 var(--serif); overflow-wrap: break-word; }
 main, header.site a { max-width: 66rem; margin: auto; padding: 0 1.25rem; }
 main { padding-block: 2rem 4rem; }
-header.site { height: var(--header); border-bottom: 1px solid #dcdad5; }
-header.site a { display: grid; place-items: center; height: 100%; font-family: 'Grenze Gotisch', var(--serif); font-size: clamp(1.93rem, 5.5vw, 2.48rem); line-height: 1; padding-bottom: 0.095em; text-decoration: none; }
+@media (min-width: 48rem) { :root { --header: 4.75rem; } }
+html { scroll-padding-top: calc(var(--header) + 1rem); }
+header.site { position: sticky; z-index: 1; top: 0; height: var(--header); background: var(--bg); border-bottom: 1px solid #dcdad5; }
+header.site a { display: grid; place-items: center; height: 100%; font-family: 'Grenze Gotisch', var(--serif); font-size: 1.6rem; line-height: 1; padding-bottom: 0.095em; color: var(--ink); text-decoration: none; }
+@media (min-width: 48rem) { header.site a { font-size: 2.48rem; } }
 /* The family drawing starts under the header, fades from halfway down the screen and is gone by the bottom. */
 .page { position: relative; isolation: isolate; }
 .backdrop { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); object-fit: cover; object-position: 50% 0; opacity: .3; mask-image: linear-gradient(#000 calc(50vh - var(--header)), transparent); }
@@ -17,47 +22,55 @@ h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(2.6rem, 7vw, 4.25rem); font-weight: 400; letter-spacing: -.015em; }
 h2 { font-size: 1.75rem; font-weight: 400; font-style: italic; }
 h3 { margin: 1.25rem 0 .4rem; font-size: 1.2rem; font-weight: 600; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .search { max-width: 32rem; margin: auto; }
-.search label { display: block; margin-bottom: .4rem; }
 .field { position: relative; }
 .field svg { position: absolute; left: 1rem; top: 50%; width: 1.4rem; translate: 0 -50%; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
 input { width: 100%; min-height: 3.25rem; padding: calc(.6rem + var(--cap-shift)) 1rem .6rem 3.1rem; font: inherit; color: inherit; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 0; }
 input::placeholder { color: var(--soft); opacity: 1; }
 #count, figcaption, dt, .total, #awake { color: var(--soft); }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 60rem; margin: 1.5rem auto 0; }
-.filters button { border-color: var(--soft); background: var(--bg); font-weight: 400; }
-.filters button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
-#count { text-align: center; margin: 1rem 0 2rem; }
+.filters button { background: var(--bg); color: var(--green); font-weight: 400; }
+.filters button[aria-pressed=true] { background: var(--green); color: #fff; }
+#count { text-align: center; margin: 1rem 0 2.5rem; }
 .index { max-width: 46rem; margin: auto; }
 @media (min-width: 40rem) {
   .index:not(.single), .index.single ul { columns: 2; column-gap: 4rem; }
   .index li { break-inside: avoid; }
 }
-.index section { break-inside: avoid; padding-bottom: 1.75rem; }
+.index section { break-inside: avoid; padding-bottom: 3.5rem; }
 .index h2 { margin: 0 0 .5rem; }
 .index ul { list-style: none; margin: 0; padding: 0; }
-.index a { display: block; padding: .4rem 0; text-decoration: none; }
-.index a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.index a { display: inline-block; padding: .4rem 0; }
 .category { margin: 0; color: var(--soft); }
 .makes { margin: 1rem 0 0; font-style: italic; }
 .intro h1 { margin: .1em 0 .4em; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0 0 1.25rem; }
 .facts dd { margin: 0; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem; padding: calc(.4rem + var(--cap-shift)) 1.1rem .4rem; color: var(--ink); background: none; border: 1px solid var(--ink); cursor: pointer; }
-#cook { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem 0; margin-right: 1rem; border-color: transparent; }
+button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem; padding: calc(.4rem + var(--cap-shift)) 1.1rem .4rem; color: #fff; background: var(--green); border: 1px solid var(--green); cursor: pointer; }
+#cook { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem 0; margin-right: 1rem; color: var(--ink); background: none; border-color: transparent; }
 #cook .label { padding-top: var(--cap-shift); }
 .track { position: relative; width: 3.1rem; height: 1.75rem; border: 1.5px solid var(--ink); border-radius: 1rem; background: var(--bg); transition: background .15s; }
 .track::after { content: ''; position: absolute; top: 50%; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); translate: 0 -50%; transition: left .15s, background .15s; }
-#cook[aria-checked=true] .track { background: var(--ink); }
+#cook[aria-checked=true] .track { background: var(--green); border-color: var(--green); }
 #cook[aria-checked=true] .track::after { left: calc(100% - 1.4rem); background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .track, .track::after { transition: none; } }
 @media (forced-colors: active) { .track::after { background: ButtonText; } #cook[aria-checked=true] .track { background: Highlight; } }
 #awake { margin: .6rem 0 0; }
 #awake:empty { display: none; }
+.back { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: -1rem 0 .75rem; }
+.back span { padding-top: var(--cap-shift); }
+.back svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 figure { margin: 0; }
+@media (max-width: 47.99rem) {
+  .intro { display: flex; flex-direction: column; gap: 1.5rem; }
+  .intro figure { order: -1; }
+  .columns { margin-top: 3rem; }
+  .columns section + section { margin-top: 4rem; }
+}
 figure img { display: block; width: 100%; height: auto; }
 figcaption { margin-top: .4rem; font-size: .95rem; }
 .columns ul, .columns ol { padding-left: 1.4rem; margin: 0; }
@@ -72,7 +85,8 @@ figcaption { margin-top: .4rem; font-size: .95rem; }
 /* Cook mode */
 .cooking figure { display: none; }
 .cooking .intro { display: block; }
-.cooking .columns { display: flex; flex-direction: column; gap: 1rem; }
+.cooking .columns { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.5rem; }
+.cooking .columns section + section { margin-top: 0; }
 .cooking .ingredients { order: 2; }
 .cooking .steps { font-size: 1.3rem; line-height: 1.5; max-width: 44rem; }
 .cooking .steps ol > li { margin-bottom: 1.75rem; }
@@ -80,7 +94,7 @@ figcaption { margin-top: .4rem; font-size: .95rem; }
 .cooking .uses li { margin: .15rem 0; }
 
 @media print {
-  header.site, .backdrop, button, figure, .uses, #awake { display: none !important; }
+  header.site, .backdrop, .back, button, figure, .uses, #awake { display: none !important; }
   body { font-size: 11pt; color: #000; background: #fff; }
   main { padding: 0; }
   .columns { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }

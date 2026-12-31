@@ -20,6 +20,7 @@ const uses = matchSteps(ingredients, steps)
 const isShared = (section: number, line: string) => uses[section].filter((s) => s.includes(line)).length > 1
 ---
 <Base title={data.title} description={data.description}>
+  <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg><span>All recipes</span></a>
   <article>
     <div class:list={['intro', { 'with-photo': photo }]}>
       <div>
@@ -75,6 +76,14 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
   </article>
 </Base>
 <script>
+  // Coming from the home page, go back to the same spot in the list instead of its top.
+  document.querySelector('.back')!.addEventListener('click', (event) => {
+    const { ctrlKey, metaKey, shiftKey } = event as MouseEvent
+    if (ctrlKey || metaKey || shiftKey || document.referrer !== `${location.origin}/` || history.length < 2) return
+    event.preventDefault()
+    history.back()
+  })
+
   document.querySelector('#print')!.addEventListener('click', () => window.print())
 
   const button = document.querySelector<HTMLButtonElement>('#cook')!
