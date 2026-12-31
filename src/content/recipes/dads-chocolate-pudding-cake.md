@@ -1,6 +1,7 @@
 ---
-title: "Dad's Chocolate Pudding Cake"
+title: Dad's Chocolate Pudding Cake
 category: Cakes
+servings: 9 servings
 ingredients: |-
   Batter:
   1 cup all-purpose flour
@@ -16,9 +17,15 @@ ingredients: |-
   1/4 cup cocoa powder
   1 3/4 cup hot water
   1/2 cup chopped pecans (optional)
-steps: |-
+steps: >-
   Preheat oven to 350˚ F. Grease 8-9 inch square pan.
-  Combine the dry ingredients for the batter in a medium bowl. Stir in milk, oil, and vanilla. Pour batter into prepared pan.
-  In a medium bowl, stir together the sugar, cocoa powder, and hot water for the pudding. Pour over top of the batter. Sprinkle chopped pecans on top.
-  Bake for 35-40 minutes, or until center is almost set. Let stand for 10 minutes. Serve warm with vanilla ice cream.
+
+  Combine the dry ingredients for the batter in a medium bowl. Stir in milk,
+  oil, and vanilla. Pour batter into prepared pan.
+
+  In a medium bowl, stir together the sugar, cocoa powder, and hot water for the
+  pudding. Pour over top of the batter. Sprinkle chopped pecans on top.
+
+  Bake for 35-40 minutes, or until center is almost set. Let stand for 10
+  minutes. Serve warm with vanilla ice cream.
 ---
