@@ -68,11 +68,15 @@ button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem;
 figure { margin: 0; }
 @media (max-width: 47.99rem) {
   .intro { display: flex; flex-direction: column; gap: 1.5rem; }
-  .intro figure { order: -1; }
+  /* Photos run edge to edge, cancelling the page's side padding. */
+  .intro figure { order: -1; margin-inline: -1.25rem; }
+  figcaption { padding-inline: 1.25rem; }
   .columns { margin-top: 3rem; }
   .columns section + section { margin-top: 4rem; }
 }
 figure img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
+figure img.top { object-position: top; }
+figure img.bottom { object-position: bottom; }
 figcaption { margin-top: .4rem; font-size: .95rem; }
 .columns ul, .columns ol { padding-left: 1.4rem; margin: 0; }
 .columns li { margin-bottom: .5rem; }

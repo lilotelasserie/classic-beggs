@@ -2,6 +2,7 @@
 title: Surprise Muffins
 category: Breakfast
 photo: /src/assets/recipes/surprise-muffins.jpg
+photoCrop: Top
 photoCredit: Laura Beggs
 servings: 18 muffins
 ingredients: |-

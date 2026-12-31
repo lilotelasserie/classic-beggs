@@ -36,7 +36,7 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
       </div>
       {photo && (
         <figure>
-          <Image src={photo} alt={data.title} width={Math.min(1200, photo.width)} loading="eager" />
+          <Image src={photo} alt={data.title} width={Math.min(1200, photo.width)} loading="eager" class={data.photoCrop.toLowerCase()} />
           {data.photoCredit && <figcaption>Photo by {data.photoCredit}</figcaption>}
         </figure>
       )}

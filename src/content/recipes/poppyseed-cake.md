@@ -2,6 +2,7 @@
 title: "Poppyseed Cake"
 category: Cakes
 photo: /src/assets/recipes/poppyseed-cake.jpg
+photoCrop: Top
 photoCredit: Mike Beggs
 ingredients: |-
   1 cup poppy seeds

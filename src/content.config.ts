@@ -13,6 +13,7 @@ const recipes = defineCollection({
     category: text,
     description: text,
     photo: text,
+    photoCrop: text,
     photoCredit: text,
     from: text,
     servings: text,

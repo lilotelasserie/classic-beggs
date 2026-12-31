@@ -23,6 +23,12 @@ content:
           values: [Beverages, Breads, Breakfast, Cakes, Cookies, Main Dishes, Pies, Side Dishes, Other]
       - { name: description, label: Short description, type: text }
       - { name: photo, label: Photo, type: image }
+      - name: photoCrop
+        label: Which part of the photo to show
+        description: Photos are cropped to a wide shape. Leave blank for the middle.
+        type: select
+        options:
+          values: [Top, Middle, Bottom]
       - { name: photoCredit, label: Who took the photo?, type: string }
       - { name: from, label: Whose recipe is it?, type: string }
       - { name: servings, label: How much it makes, type: string }
