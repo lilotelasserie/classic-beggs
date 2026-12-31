@@ -1,0 +1,21 @@
+{
+  "name": "classic-beggs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "overrides": {
+    "@astrojs/internal-helpers": "0.14.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^6.0.3",
+    "@fontsource/grenze-gotisch": "^6.0.2",
+    "astro": "^7.5.5"
+  }
+}

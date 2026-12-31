@@ -1,0 +1,30 @@
+---
+import '@fontsource-variable/newsreader'
+import '@fontsource-variable/newsreader/wght-italic.css'
+import '@fontsource/grenze-gotisch/latin-400.css'
+import { Image } from 'astro:assets'
+import drawing from '../assets/family-drawing.jpg'
+import { SITE_NAME } from '../lib/recipes'
+import '../styles.css'
+interface Props { title?: string; description?: string; home?: boolean }
+const { title, description, home } = Astro.props
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${SITE_NAME}` : SITE_NAME}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site">
+      <a href="/">{SITE_NAME}</a>
+    </header>
+    <div class="page">
+      {home && <Image class="backdrop" src={drawing} alt="" widths={[900, 1400, 2000]} sizes="max(100vw, 146vh)" loading="eager" />}
+      <main><slot /></main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+media:
+  input: src/assets/recipes
+  output: /src/assets/recipes
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 10MB
+content:
+  - name: recipes
+    label: Recipes
+    type: collection
+    path: src/content/recipes
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, from]
+      primary: title
+      sort: [title]
+    fields:
+      - { name: title, label: Recipe name, type: string, required: true }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Beverages, Breads, Breakfast, Cakes, Cookies, Main Dishes, Pies, Side Dishes, Other]
+      - { name: description, label: Short description, type: text }
+      - { name: photo, label: Photo, type: image }
+      - { name: photoCredit, label: Who took the photo?, type: string }
+      - { name: from, label: Whose recipe is it?, type: string }
+      - { name: servings, label: How much it makes, type: string }
+      - { name: time, label: Total time, type: string }
+      - name: ingredients
+        label: Ingredients
+        description: "One per line. End a line with a colon to make a heading, like Frosting:"
+        type: text
+      - name: steps
+        label: Directions
+        description: One step per line. Steps are numbered for you.
+        type: text
+      - { name: body, label: Notes, type: rich-text }

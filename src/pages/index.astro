@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro'
+import { allRecipes } from '../lib/recipes'
+const recipes = await allRecipes()
+const names = [...new Set(recipes.map((r) => r.data.category || 'Other'))].sort()
+const groups = names.map((name) => ({ name, items: recipes.filter((r) => (r.data.category || 'Other') === name) }))
+---
+<Base description="Our family's recipes" home>
+  <h1 class="visually-hidden">Family recipes</h1>
+  <div class="search">
+    <label for="q">Find a recipe or ingredient</label>
+    <div class="field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      <input id="q" type="search" placeholder="Try rhubarb or yogurt" autocomplete="off" />
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="Category">
+    <button type="button" data-cat="" aria-pressed="true">All</button>
+    {names.map((n) => <button type="button" data-cat={n} aria-pressed="false">{n}</button>)}
+  </div>
+  <p id="count" role="status">{recipes.length} recipes</p>
+  <div class="index">
+    {groups.map((g) => (
+      <section data-cat={g.name}>
+        <h2>{g.name}</h2>
+        <ul>
+          {g.items.map(({ id, data }) => (
+            <li data-text={`${data.title} ${g.name} ${data.from} ${data.ingredients}`.toLowerCase()}>
+              <a href={`/recipes/${id}/`}>{data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('#q')!
+  const count = document.querySelector('#count')!
+  const index = document.querySelector('.index')!
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')]
+  let cat = ''
+  const groups = [...document.querySelectorAll<HTMLElement>('.index section')]
+  function filter() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean)
+    let total = 0
+    for (const group of groups) {
+      let shown = 0
+      for (const li of group.querySelectorAll<HTMLElement>('li')) {
+        li.hidden = (cat !== '' && group.dataset.cat !== cat) || !words.every((w) => li.dataset.text!.includes(w))
+        if (!li.hidden) shown++
+      }
+      group.hidden = shown === 0
+      total += shown
+    }
+    // One category fills both columns instead of leaving the second empty.
+    index.classList.toggle('single', cat !== '')
+    count.textContent = total === 1 ? '1 recipe' : `${total} recipes`
+  }
+  q.addEventListener('input', filter)
+  for (const button of buttons) button.addEventListener('click', () => {
+    cat = button.dataset.cat!
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)))
+    filter()
+  })
+  filter()
+</script>

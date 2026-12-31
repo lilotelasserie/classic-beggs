@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets'
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { matchSteps } from '../../lib/match'
+import { allRecipes, findPhoto, toSections } from '../../lib/recipes'
+export async function getStaticPaths() {
+  return (await allRecipes()).map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }))
+}
+const { recipe } = Astro.props
+const { data } = recipe
+const { Content } = await render(recipe)
+const photo = findPhoto(data.photo)
+const facts = [['Time', data.time], ['From', data.from]].filter(([, v]) => v)
+const makes = data.servings.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())
+const ingredients = toSections(data.ingredients)
+const steps = toSections(data.steps)
+const uses = matchSteps(ingredients, steps)
+// An amount shown under two steps is the recipe's total, not the amount for each step.
+const isShared = (section: number, line: string) => uses[section].filter((s) => s.includes(line)).length > 1
+---
+<Base title={data.title} description={data.description}>
+  <article>
+    <div class:list={['intro', { 'with-photo': photo }]}>
+      <div>
+        {data.category && <p class="category">{data.category}</p>}
+        <h1>{data.title}</h1>
+        {data.description && <p class="lead">{data.description}</p>}
+        {facts.length > 0 && <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        <div class="actions">
+          <button type="button" id="cook" role="switch" aria-checked="false"><span class="track"></span><span class="label">Cook mode</span></button>
+          <button type="button" id="print">Print</button>
+        </div>
+        {makes && <p class="makes">Makes {makes}</p>}
+        <p id="awake" role="status"></p>
+      </div>
+      {photo && (
+        <figure>
+          <Image src={photo} alt={data.title} width={Math.min(1200, photo.width)} loading="eager" />
+          {data.photoCredit && <figcaption>Photo by {data.photoCredit}</figcaption>}
+        </figure>
+      )}
+    </div>
+    <div class="columns">
+      {ingredients.length > 0 && (
+        <section class="ingredients">
+          <h2>Ingredients</h2>
+          {ingredients.map((s) => <>{s.heading && <h3>{s.heading}</h3>}<ul>{s.items.map((i) => <li>{i}</li>)}</ul></>)}
+        </section>
+      )}
+      {steps.length > 0 && (
+        <section class="steps">
+          <h2>Directions</h2>
+          {steps.map((s, a) => (
+            <>
+              {s.heading && <h3>{s.heading}</h3>}
+              <ol>
+                {s.items.map((step, b) => (
+                  <li>
+                    {step}
+                    {uses[a][b].length > 0 && (
+                      <ul class="uses" aria-label="Ingredients for this step">
+                        {uses[a][b].map((line) => <li>{line}{isShared(a, line) && <span class="total"> (recipe total)</span>}</li>)}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </>
+          ))}
+        </section>
+      )}
+    </div>
+    {recipe.body?.trim() && <section class="notes"><h2>Notes</h2><Content /></section>}
+  </article>
+</Base>
+<script>
+  document.querySelector('#print')!.addEventListener('click', () => window.print())
+
+  const button = document.querySelector<HTMLButtonElement>('#cook')!
+  const status = document.querySelector('#awake')!
+  let lock: WakeLockSentinel | null = null
+  let cooking = false
+
+  async function keepAwake() {
+    try {
+      const next = await navigator.wakeLock.request('screen')
+      // Cook mode may have been switched off while the browser was deciding.
+      if (!cooking) return void next.release()
+      lock = next
+      status.textContent = ''
+    } catch {
+      if (cooking) status.textContent = "This browser can't keep the screen on, so it may dim."
+    }
+  }
+  button.addEventListener('click', () => {
+    cooking = !cooking
+    document.body.classList.toggle('cooking', cooking)
+    button.setAttribute('aria-checked', String(cooking))
+    status.textContent = ''
+    if (cooking) keepAwake()
+    else { lock?.release(); lock = null }
+  })
+  // Browsers drop the lock when you switch apps, so ask again on return.
+  document.addEventListener('visibilitychange', () => {
+    if (cooking && document.visibilityState === 'visible') keepAwake()
+  })
+</script>
