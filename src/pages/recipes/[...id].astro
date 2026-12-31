@@ -30,7 +30,7 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
         {facts.length > 0 && <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         <div class="actions">
           <button type="button" id="cook" role="switch" aria-checked="false"><span class="track"></span><span class="label">Cook mode</span></button>
-          <button type="button" id="print">Print</button>
+          <button type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z" /></svg><span>Print</span></button>
         </div>
         {makes && <p class="makes">Makes {makes}</p>}
       </div>
