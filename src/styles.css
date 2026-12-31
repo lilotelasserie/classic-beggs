@@ -53,6 +53,8 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem; padding: calc(.4rem + var(--cap-shift)) 1.1rem .4rem; color: #fff; background: var(--green); border: 1px solid var(--green); cursor: pointer; }
 #cook { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem 0; margin-right: 1rem; color: var(--ink); background: none; border-color: transparent; }
+#print { padding-inline: 0; color: var(--green); background: none; border-color: transparent; font-weight: 400; text-decoration: underline 1px; text-underline-offset: .2em; }
+#print:hover { text-decoration-thickness: 2px; }
 #cook .label { padding-top: var(--cap-shift); }
 .track { position: relative; width: 3.1rem; height: 1.75rem; border: 1.5px solid var(--ink); border-radius: 1rem; background: var(--bg); transition: background .15s; }
 .track::after { content: ''; position: absolute; top: 50%; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); translate: 0 -50%; transition: left .15s, background .15s; }
@@ -71,6 +73,7 @@ figure { margin: 0; }
   /* Photos run edge to edge, cancelling the page's side padding. */
   .intro figure { order: -1; margin-inline: -1.25rem; }
   figcaption { padding-inline: 1.25rem; }
+  #print { margin-left: auto; }
   .columns { margin-top: 3rem; }
   .columns section + section { margin-top: 4rem; }
 }
