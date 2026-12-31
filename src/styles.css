@@ -1,7 +1,7 @@
 /* Shared layout */
 :root { color-scheme: light; --bg: #fff; --ink: #1d1d1b; --soft: #5f5d58; --tint: #f3f3f1; --header: 3.25rem;
-  /* From the shamrocks in the family drawing. */
-  --green: #36661e;
+  /* A deeper version of the shamrocks in the family drawing. */
+  --green: #1f4d24;
   /* Newsreader's capitals sit .109em above the middle of the line; this much extra top padding centres them. */
   --cap-shift: .218em; --serif: 'Newsreader Variable', Georgia, serif; }
 * { box-sizing: border-box; }
@@ -11,7 +11,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 1.1875rem/1.6 
 main, header.site a { max-width: 66rem; margin: auto; padding: 0 1.25rem; }
 main { padding-block: 2rem 4rem; }
 @media (min-width: 48rem) { :root { --header: 4.75rem; } }
-html { scroll-padding-top: calc(var(--header) + 1rem); }
+/* Phones may otherwise enlarge text on some pages and not others. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 1rem); }
 header.site { position: sticky; z-index: 1; top: 0; height: var(--header); background: var(--bg); border-bottom: 1px solid #dcdad5; }
 header.site a { display: grid; place-items: center; height: 100%; font-family: 'Grenze Gotisch', var(--serif); font-size: 1.6rem; line-height: 1; padding-bottom: 0.095em; color: var(--ink); text-decoration: none; }
 @media (min-width: 48rem) { header.site a { font-size: 2.48rem; } }
@@ -59,7 +60,7 @@ button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem;
 #cook[aria-checked=true] .track::after { left: calc(100% - 1.4rem); background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .track, .track::after { transition: none; } }
 @media (forced-colors: active) { .track::after { background: ButtonText; } #cook[aria-checked=true] .track { background: Highlight; } }
-#awake { margin: .6rem 0 0; }
+#awake { margin: 0 0 1rem; }
 #awake:empty { display: none; }
 .back { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: -1rem 0 .75rem; }
 .back span { padding-top: var(--cap-shift); }
@@ -71,7 +72,7 @@ figure { margin: 0; }
   .columns { margin-top: 3rem; }
   .columns section + section { margin-top: 4rem; }
 }
-figure img { display: block; width: 100%; height: auto; }
+figure img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
 figcaption { margin-top: .4rem; font-size: .95rem; }
 .columns ul, .columns ol { padding-left: 1.4rem; margin: 0; }
 .columns li { margin-bottom: .5rem; }
@@ -83,11 +84,6 @@ figcaption { margin-top: .4rem; font-size: .95rem; }
 }
 
 /* Cook mode */
-.cooking figure { display: none; }
-.cooking .intro { display: block; }
-.cooking .columns { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.5rem; }
-.cooking .columns section + section { margin-top: 0; }
-.cooking .ingredients { order: 2; }
 .cooking .steps { font-size: 1.3rem; line-height: 1.5; max-width: 44rem; }
 .cooking .steps ol > li { margin-bottom: 1.75rem; }
 .cooking .uses { display: block; list-style: none; margin: .6rem 0 0; padding: .7rem 1rem; font-size: 1.1rem; background: var(--tint); }

@@ -33,7 +33,6 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
           <button type="button" id="print">Print</button>
         </div>
         {makes && <p class="makes">Makes {makes}</p>}
-        <p id="awake" role="status"></p>
       </div>
       {photo && (
         <figure>
@@ -52,6 +51,7 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
       {steps.length > 0 && (
         <section class="steps">
           <h2>Directions</h2>
+          <p id="awake" role="status"></p>
           {steps.map((s, a) => (
             <>
               {s.heading && <h3>{s.heading}</h3>}
@@ -87,7 +87,7 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
   document.querySelector('#print')!.addEventListener('click', () => window.print())
 
   const button = document.querySelector<HTMLButtonElement>('#cook')!
-  const status = document.querySelector('#awake')!
+  const status = document.querySelector('#awake')
   let lock: WakeLockSentinel | null = null
   let cooking = false
 
@@ -97,17 +97,21 @@ const isShared = (section: number, line: string) => uses[section].filter((s) => 
       // Cook mode may have been switched off while the browser was deciding.
       if (!cooking) return void next.release()
       lock = next
-      status.textContent = ''
+      if (status) status.textContent = ''
     } catch {
-      if (cooking) status.textContent = "This browser can't keep the screen on, so it may dim."
+      if (cooking && status) status.textContent = "This browser can't keep the screen on, so it may dim."
     }
   }
   button.addEventListener('click', () => {
     cooking = !cooking
     document.body.classList.toggle('cooking', cooking)
     button.setAttribute('aria-checked', String(cooking))
-    status.textContent = ''
-    if (cooking) keepAwake()
+    if (status) status.textContent = ''
+    if (cooking) {
+      keepAwake()
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      document.querySelector('.steps')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
+    }
     else { lock?.release(); lock = null }
   })
   // Browsers drop the lock when you switch apps, so ask again on return.
