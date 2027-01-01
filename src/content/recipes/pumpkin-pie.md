@@ -2,6 +2,7 @@
 title: Pumpkin Pie
 category: Pies
 photo: /src/assets/recipes/pumpkin-pie2.jpeg
+photoCrop: Top
 photoCredit: Mike Beggs
 servings: 1 9-inch pie
 ingredients: |-
