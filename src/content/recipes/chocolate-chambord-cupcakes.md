@@ -1,8 +1,8 @@
 ---
 title: Chocolate Chambord Cupcakes
 category: Cakes
-photo: /src/assets/recipes/chocolate-chambord-cupcakes.jpg
-photoCredit: Mike Beggs
+photo: /src/assets/recipes/chambord-cupcakes.jpg
+photoCredit: Laura Beggs
 servings: 1 dozen cupcakes
 ingredients: |-
   Cupcakes:
@@ -26,7 +26,7 @@ ingredients: |-
   1 tsp vanilla
   2 tbsp milk
   2 tbsp Chambord
-  Raspberry jam
+  Raspberry jam or fresh raspberries for topping
 steps: >-
   Preheat oven to 350˚ F. Line muffin tin with paper liners, or grease and dust
   with cocoa.
@@ -52,5 +52,6 @@ steps: >-
   at low speed until mixed. Mix in Chambord until the frosting reaches a creamy
   consistency.
 
-  Frost the cupcakes and top with a teaspoon of raspberry jam.
+  Frost the cupcakes and top with a teaspoon of raspberry jam or fresh
+  raspberries.
 ---
