@@ -39,6 +39,6 @@ content:
         type: text
       - name: steps
         label: Directions
-        description: One step per line. Steps are numbered for you.
+        description: One step per line. Steps are numbered for you. End a line with a colon to make a heading, like Frosting:"
         type: text
       - { name: body, label: Notes, type: rich-text }
