@@ -2,8 +2,6 @@
 title: Granola Gold™ Ninja Version
 category: Breakfast
 description: OG Granola Gold™ modified for preparing in a Ninja air-fryer
-photo: /src/assets/recipes/granola-goldtrade.jpg
-photoCredit: Liz Beggs
 from: Dad
 servings: About 4 cups
 time: 120 min
