@@ -34,11 +34,13 @@ a:hover { text-decoration-thickness: 4px; }
 .search { max-width: 32rem; margin: auto; }
 .field { position: relative; }
 .field svg { position: absolute; left: 1rem; top: 50%; width: 1.4rem; translate: 0 -50%; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-input { width: 100%; height: 40px; padding: var(--cap-shift) 1rem 0 3.1rem; font: inherit; line-height: 1.2; color: inherit; background: var(--bg); border: 1.5px solid var(--ink); border-radius: var(--radius); }
+input { width: 100%; height: 40px; padding: 0 1rem 0 3.1rem; font: 1rem/1.2 var(--sans); color: inherit; background: var(--bg); border: 1px solid #c8c8c4; border-radius: var(--radius); }
+/* The clear outline only appears in high-contrast modes, which ignore border colours. */
+input:focus { border-color: var(--accent); outline: 2px solid transparent; }
 input::placeholder { color: var(--soft); opacity: 1; }
 #count, figcaption, dt, .total, #awake { color: var(--soft); }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 60rem; margin: 1.5rem auto 0; }
-.filters button { height: 40px; min-height: 0; padding-block: 0; background: var(--bg); border-width: 2px; border-radius: var(--radius); font-weight: 500; }
+.filters button { height: 40px; min-height: 0; padding-block: 0; background: var(--bg); border-radius: var(--radius); font-weight: 500; }
 /* Only for a mouse or trackpad: on touch screens a hover style would stick after tapping. */
 @media (hover: hover) { .filters button:hover { background: var(--accent-light); } }
 .filters button[aria-pressed=true] { background: var(--accent); font-weight: 600; }
