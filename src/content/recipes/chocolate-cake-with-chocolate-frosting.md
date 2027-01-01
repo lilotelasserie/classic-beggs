@@ -3,6 +3,7 @@ title: Chocolate Cake with Chocolate Frosting
 category: Cakes
 servings: 1 13x9 in cake; 2 cups frosting
 ingredients: |-
+  Cake:
   2 cups sugar
   1 3/4 cup all-purpose flour
   3/4 cup cocoa powder
@@ -21,6 +22,8 @@ ingredients: |-
   1/3 cup milk
   1 tsp vanilla
 steps: >-
+  Cake:
+
   Heat oven to 350˚ F. Grease and flour a 13x9 baking pan.
 
   Stir together sugar, flour, cocoa, baking powder, baking soda and salt in
