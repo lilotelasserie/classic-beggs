@@ -1,8 +1,7 @@
 /* Shared layout */
 :root { color-scheme: light; --bg: #fff; --ink: #1d1d1b; --soft: #5f5d58; --tint: #f3f3f1; --header: 3.25rem;
   --accent: #22874d; --accent-light: #d4edde; --radius: 6px; --line: 1.5px; --line-hover: 2.5px;
-  /* Newsreader's capitals sit .109em above the middle of the line; this much extra top padding centres them. */
-  --cap-shift: .218em; --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Libre Franklin Variable', Arial, sans-serif; }
+  --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Libre Franklin Variable', Arial, sans-serif; }
 /* Standard screens can't draw half a pixel: borders round down but underlines round up, so set both. */
 @media (max-resolution: 1.49dppx) { :root { --line: 1px; --line-hover: 2px; } }
 * { box-sizing: border-box; }
@@ -75,10 +74,10 @@ button { font-size: 1rem; font-weight: 600; line-height: 1.2; min-height: 2.75re
 @media (forced-colors: active) { .track::after { background: ButtonText; } #cook[aria-checked=true] .track { background: Highlight; } }
 #awake { margin: 0 0 1rem; }
 #awake:empty { display: none; }
-.back { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin: -1rem 0 .75rem; }
-.back span { padding-top: var(--cap-shift); }
+.back { display: inline-flex; text-decoration: none; align-items: center; gap: .5rem; color: var(--accent); font: 500 1rem/1.2 var(--sans); min-height: 2.75rem; margin: -1rem 0 .75rem; }
+.back span { text-decoration: underline var(--line); text-underline-offset: .25em; }
+.back:hover span { text-decoration-thickness: var(--line-hover); }
 .back svg, #print svg { flex: none; width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.back svg { color: var(--accent); }
 figure { margin: 0; }
 @media (max-width: 47.99rem) {
   .intro { display: flex; flex-direction: column; gap: 1.5rem; }
