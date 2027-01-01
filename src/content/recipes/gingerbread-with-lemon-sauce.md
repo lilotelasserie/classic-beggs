@@ -1,7 +1,7 @@
 ---
 title: Gingerbread with Lemon Sauce
 category: Cakes
-photo: /src/assets/recipes/gingerbread-with-lemon-sauce.jpg
+photo: /src/assets/recipes/gingerbread.jpg
 photoCredit: Laura Beggs
 servings: 9 servings
 ingredients: |-
