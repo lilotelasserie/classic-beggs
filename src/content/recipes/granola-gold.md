@@ -3,6 +3,7 @@ title: Granola Gold™
 category: Breakfast
 photo: /src/assets/recipes/granola-goldtrade.jpg
 photoCredit: Liz Beggs
+from: Yammie
 servings: About 8-10 cups
 ingredients: |-
   2 cups raw almonds
