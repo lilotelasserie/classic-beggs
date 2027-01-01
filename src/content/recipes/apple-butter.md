@@ -12,10 +12,9 @@ ingredients: |-
   1/2 tsp nutmeg
   1/2 tsp allspice
   1/2 tsp clove
-steps: >-
+steps: |-
   Combine all ingredients in a slow cooker. Cover and cook on low for 8 hours.
   Remove lid and cook on high for another 4-6 hours, stirring occasionally.
-
-  When thick enough, pour into a pan and cook until bubbling. Put in jars and
-  seal.
+  When thick enough, pour into a pan and cook until bubbling.
+  Put in jars and seal.
 ---
