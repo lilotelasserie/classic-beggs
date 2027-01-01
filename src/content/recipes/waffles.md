@@ -2,6 +2,7 @@
 title: Waffles
 category: Breakfast
 photo: /src/assets/recipes/waffles.jpg
+photoCrop: Bottom
 photoCredit: Laura Beggs
 servings: 12–16 4-inch waffles
 ingredients: |-
