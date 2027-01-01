@@ -24,12 +24,16 @@ steps: >-
   Heat oven to 350˚ F. Grease and flour a 13x9 baking pan.
 
   Stir together sugar, flour, cocoa, baking powder, baking soda and salt in
-  large bowl. Add eggs, milk, oil, and vanilla; beat on medium speed of mixer 2
-  minutes. Stir in boiling water (batter will be thin). Pour batter into
-  prepared pan.
+  large mixing bowl.
+
+  Add eggs, milk, oil, and vanilla. Beat on medium speed 2 minutes.
+
+  Stir in boiling water (batter will be thin). Pour batter into prepared pan.
 
   Bake 30 to 35 minutes or until wooden pick inserted in center comes out clean.
-  Cool completely. Frost.
+  Cool completely.
+
+  Frost and enjoy.
 
   Chocolate American Buttercream Frosting:
 
