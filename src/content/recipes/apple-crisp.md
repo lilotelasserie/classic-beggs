@@ -1,6 +1,7 @@
 ---
 title: Apple Crisp
 category: Pies
+photo: /src/assets/recipes/apple-crisp.jpg
 servings: 9 servings
 ingredients: |-
   4 cups apples, peeled and sliced
