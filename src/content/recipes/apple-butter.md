@@ -1,7 +1,8 @@
 ---
 title: Apple Butter
 category: Breakfast
-photoCrop: Bottom
+photo: /src/assets/recipes/apple-butter.jpg
+photoCrop: Middle
 photoCredit: Laura Beggs
 servings: 4 cups
 ingredients: |-
