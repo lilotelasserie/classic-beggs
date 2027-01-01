@@ -1,6 +1,7 @@
 ---
 title: Dad's Chocolate Pudding Cake
 category: Cakes
+from: Dad
 servings: 9 servings
 ingredients: |-
   Batter:
