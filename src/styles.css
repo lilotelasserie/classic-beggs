@@ -1,9 +1,9 @@
 /* Shared layout */
 :root { color-scheme: light; --bg: #fff; --ink: #1d1d1b; --soft: #5f5d58; --tint: #f3f3f1; --header: 3.25rem;
-  /* A deeper version of the shamrocks in the family drawing. */
-  --green: #1f4d24;
+  /* Too pale to read as text on white, so it is only used for fills, outlines and underlines. */
+  --gold: #ffc20e; --radius: 6px;
   /* Newsreader's capitals sit .109em above the middle of the line; this much extra top padding centres them. */
-  --cap-shift: .218em; --serif: 'Newsreader Variable', Georgia, serif; }
+  --cap-shift: .218em; --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Libre Franklin Variable', Arial, sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -23,24 +23,25 @@ header.site a { display: grid; place-items: center; height: 100%; font-family: '
 @media (min-width: 48rem) { .hero { aspect-ratio: 2.15; max-height: max(78vh, 40rem); object-fit: cover; object-position: 50% 6%; } }
 /* Keeps the search box from jumping when a search leaves only a few recipes. */
 .hero + main { min-height: 100vh; }
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
-h1 { font-size: clamp(2.6rem, 4.5vw, 3.25rem); font-weight: 400; letter-spacing: -.015em; }
-h2 { font-size: 1.75rem; font-weight: 400; font-style: italic; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+h1, h2, .step, button { font-family: var(--sans); }
+h1 { font-size: clamp(2.25rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -.025em; }
+h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
 h3 { margin: 1.25rem 0 .4rem; font-size: 1.2rem; font-weight: 600; }
-a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .search { max-width: 32rem; margin: auto; }
 .field { position: relative; }
 .field svg { position: absolute; left: 1rem; top: 50%; width: 1.4rem; translate: 0 -50%; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-input { width: 100%; height: 40px; padding: var(--cap-shift) 1rem 0 3.1rem; font: inherit; line-height: 1.2; color: inherit; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 0; }
+input { width: 100%; height: 40px; padding: var(--cap-shift) 1rem 0 3.1rem; font: inherit; line-height: 1.2; color: inherit; background: var(--bg); border: 1.5px solid var(--ink); border-radius: var(--radius); }
 input::placeholder { color: var(--soft); opacity: 1; }
 #count, figcaption, dt, .total, #awake { color: var(--soft); }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 60rem; margin: 1.5rem auto 0; }
-.filters button { height: 40px; min-height: 0; padding-block: var(--cap-shift) 0; background: var(--bg); color: var(--green); font-weight: 400; }
+.filters button { height: 40px; min-height: 0; padding-block: 0; background: var(--bg); border-width: 2px; border-radius: var(--radius); font-weight: 500; }
 /* Only for a mouse or trackpad: on touch screens a hover style would stick after tapping. */
-@media (hover: hover) { .filters button:hover { background: #dfeadf; } }
-.filters button[aria-pressed=true] { background: var(--green); color: #fff; }
+@media (hover: hover) { .filters button:hover { background: #fff1c2; } }
+.filters button[aria-pressed=true] { background: var(--gold); font-weight: 600; }
 #count { text-align: center; margin: 1rem 0 2.5rem; }
 .index { max-width: 46rem; margin: auto; }
 @media (min-width: 40rem) {
@@ -55,19 +56,18 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .intro h1 { margin: .1em 0; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0 0 1.25rem; }
 .facts dd { margin: 0; font-weight: 600; }
-.steps-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.45rem 0; }
+.steps-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.steps-head, .ingredients h2 { margin: 1.3rem 0; }
 .steps-head h2 { margin: 0; }
-button { font: inherit; font-weight: 600; line-height: 1.2; min-height: 2.75rem; padding: calc(.4rem + var(--cap-shift)) 1.1rem .4rem; color: #fff; background: var(--green); border: 1px solid var(--green); cursor: pointer; }
-#cook { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem 0; margin-block: -.4rem; font-size: 1.1875rem; color: var(--ink); background: none; border-color: transparent; }
-#print { display: flex; align-items: baseline; gap: .5rem; padding: .4rem 0; color: var(--green); background: none; border-color: transparent; font-weight: 400; }
-#print span { padding-top: var(--cap-shift); text-decoration: underline 1px; text-underline-offset: .2em; }
-#print svg { align-self: center; }
-#print:hover span { text-decoration-thickness: 2px; }
-#cook .label { padding-top: var(--cap-shift); }
+button { font-size: 1rem; font-weight: 600; line-height: 1.2; min-height: 2.75rem; padding: .4rem 1.1rem; color: var(--ink); background: var(--gold); border: 1px solid var(--gold); cursor: pointer; }
+#cook { display: inline-flex; align-items: center; gap: .65rem; padding: .4rem 0; margin-block: -.6rem; background: none; border-color: transparent; }
+#print { display: flex; align-items: center; gap: .5rem; padding: .4rem 0; background: none; border-color: transparent; font-weight: 500; }
+#print span { text-decoration: underline 2px var(--gold); text-underline-offset: .25em; }
+#print:hover span { text-decoration-thickness: 4px; }
 .track { position: relative; width: 3.1rem; height: 1.75rem; border: 1.5px solid var(--ink); border-radius: 1rem; background: var(--bg); transition: background .15s; }
-.track::after { content: ''; position: absolute; top: 50%; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); translate: 0 -50%; transition: left .15s, background .15s; }
-#cook[aria-checked=true] .track { background: var(--green); border-color: var(--green); }
-#cook[aria-checked=true] .track::after { left: calc(100% - 1.4rem); background: var(--bg); }
+.track::after { content: ''; position: absolute; top: 50%; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); translate: 0 -50%; transition: left .15s; }
+#cook[aria-checked=true] .track { background: var(--gold); }
+#cook[aria-checked=true] .track::after { left: calc(100% - 1.4rem); }
 @media (prefers-reduced-motion: reduce) { .track, .track::after { transition: none; } }
 @media (forced-colors: active) { .track::after { background: ButtonText; } #cook[aria-checked=true] .track { background: Highlight; } }
 #awake { margin: 0 0 1rem; }
@@ -88,9 +88,10 @@ figure img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-
 figure img.top { object-position: top; }
 figure img.bottom { object-position: bottom; }
 figcaption { margin-top: .4rem; font-size: .95rem; }
-.columns ul, .columns ol { padding-left: 1.4rem; margin: 0; }
+.columns ul, .columns ol { list-style: none; padding: 0; margin: 0; }
 .columns li { margin-bottom: .5rem; }
-.steps li::marker { font-weight: 700; color: var(--ink); }
+.steps ol > li { margin-bottom: 1.5rem; }
+.step { margin: 0 0 .25rem; font-size: 1rem; font-weight: 700; }
 .uses { display: none; }
 @media (min-width: 48rem) {
   .intro.with-photo { display: grid; grid-template-columns: 1fr minmax(0, 32rem); gap: 3rem; align-items: center; }
@@ -100,7 +101,7 @@ figcaption { margin-top: .4rem; font-size: .95rem; }
 /* Cook mode */
 .cooking .steps { font-size: 1.3rem; line-height: 1.5; }
 .cooking .steps ol > li { margin-bottom: 1.75rem; }
-.cooking .uses { display: block; list-style: none; margin: .6rem 0 0; padding: .7rem 1rem; font-size: 1.1rem; background: var(--tint); }
+.cooking .uses { display: block; border-radius: var(--radius); margin: .6rem 0 0; padding: .7rem 1rem; font-size: 1.1rem; background: var(--tint); }
 .cooking .uses li { margin: .15rem 0; }
 
 @media print {
