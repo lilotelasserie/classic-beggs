@@ -1,6 +1,6 @@
 ---
 title: Vegan Gravy
-category: Other
+category: Sauces
 description: Vegan gravy for all occasions
 photo: /src/assets/recipes/63341df8-0c14-4f17-a589-170285cd10dc-1.jpeg
 photoCredit: Liz
