@@ -1,6 +1,7 @@
 ---
 title: Chocolate Cake with Chocolate Frosting
 category: Cakes
+from: The side of the Hershey's cocoa tin
 servings: 1 13x9 in cake; 2 cups frosting
 ingredients: |-
   Cake:
