@@ -4,8 +4,8 @@ category: Main Dishes
 description: Salmon patties or loaf
 photo: /src/assets/recipes/de3b76e9-4c6a-4045-b39a-8a19fc092692.jpeg
 photoCrop: Bottom
-photoCredit: Liz Beggs
-from: MA Beggs
+photoCredit: Liz
+from: Yammie
 servings: 6 - 9 patties or 1 loaf
 time: 40 - 60 min
 ingredients: |-
