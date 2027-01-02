@@ -2,8 +2,8 @@
 title: Lentil Loaf
 category: Main Dishes
 description: Meatloaf alternative
-photoCredit: Liz Beggs
-from: MA Beggs
+photoCredit: Liz
+from: Yammie
 servings: 4-6 servings
 ingredients: |-
   Homemade lentils:
