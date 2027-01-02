@@ -41,6 +41,8 @@ steps: >-
   Mash lentils in bowl
 
 
+  Once lentils are mashed:
+
   After either form lentils are mashed, add the rest of the ingredients
 
   Mix well
