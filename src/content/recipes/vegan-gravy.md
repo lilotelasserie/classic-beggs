@@ -3,8 +3,8 @@ title: Vegan Gravy
 category: Other
 description: Vegan gravy for all occasions
 photo: /src/assets/recipes/63341df8-0c14-4f17-a589-170285cd10dc-1.jpeg
-photoCredit: Liz Beggs
-from: MA Beggs
+photoCredit: Liz
+from: Yammie
 ingredients: |-
   2 T. olive oil
   3 medium size onions, diced
