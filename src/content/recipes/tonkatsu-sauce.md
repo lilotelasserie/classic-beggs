@@ -1,6 +1,6 @@
 ---
 title: Tonkatsu Sauce
-category: Other
+category: Sauces
 description: おいしいとんかつソース
 from: Yammie
 servings: About 1/2 cup
