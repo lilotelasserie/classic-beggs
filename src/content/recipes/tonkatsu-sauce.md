@@ -2,7 +2,7 @@
 title: Tonkatsu Sauce
 category: Other
 description: おいしいとんかつソース
-from: MA Beggs
+from: Yammie
 ingredients: |-
   1/2 c. ketchup
   3 T. soy sauce
