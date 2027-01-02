@@ -45,16 +45,12 @@ steps: >-
 
   After either form lentils are mashed, add the rest of the ingredients
 
-  Mix well
-
-  Should have the consistency of a meatloaf
+  Mix well. Should have the consistency of a meatloaf
 
   Place in loaf pan
 
-  Bake 375 about 45-55 mins
 
-
-  Should be browning on top
+  Bake 375 about 45-55 mins. Should be browning on top
 
 
   Let cool about 10-15 mins before slicing
