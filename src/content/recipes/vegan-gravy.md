@@ -26,4 +26,4 @@ steps: >-
 
   If too thick, you can add a little more water
 ---
-Can also sub broth/better than bullion broth for water
+Can also sub broth/better than boullion broth for water
