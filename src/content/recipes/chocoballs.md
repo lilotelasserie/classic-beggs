@@ -5,7 +5,7 @@ photo: /src/assets/recipes/chocoballs.jpg
 photoCredit: Laura Beggs
 servings: 3 dozen
 ingredients: |-
-  2 squares semi-sweet baking chocolate or 1/3 c. semi sweet chocolate chips
+  2 oz semi-sweet baking chocolate or 1/3 c. semi sweet chocolate chips
   1 tbsp milk
   3/4 cup butter
   1/2 cup sugar
