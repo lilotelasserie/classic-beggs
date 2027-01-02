@@ -20,7 +20,7 @@ content:
         label: Category
         type: select
         options:
-          values: [Beverages, Breads, Breakfast, Cakes, Cookies, Main Dishes, Pies, Side Dishes, Other]
+          values: [Beverages, Breads, Breakfast, Cakes, Cookies, Main Dishes, Pies, Side Dishes, Sauces, Other]
       - { name: description, label: Short description, type: text }
       - { name: photo, label: Photo, type: image }
       - name: photoCrop
